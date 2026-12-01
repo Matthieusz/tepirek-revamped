@@ -3,18 +3,16 @@ import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { authClient } from "@/lib/auth-client";
+import { cn } from "@/lib/utils";
 
+/** Links from the auth forms back to the home page. */
 export const BackToHomeButton = () => (
-  <Button
-    render={
-      <Link className="flex items-center gap-2" to="/">
-        <ArrowLeft aria-hidden="true" className="size-4" />
-        Powrót do strony głównej
-      </Link>
-    }
-    variant="ghost"
-  />
+  <Link className={cn(buttonVariants({ variant: "ghost" }), "gap-2")} to="/">
+    <ArrowLeft aria-hidden="true" className="size-4" />
+    Powrót do strony głównej
+  </Link>
 );
 
 const DiscordIcon = ({ className }: { className?: string }) => (

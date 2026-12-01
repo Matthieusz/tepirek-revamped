@@ -2,11 +2,15 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Link2, LogIn, UserPlus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { QueryErrorState } from "@/components/ui/query-error-state";
 import { healthQueryOptions } from "@/features/health/health-queries";
 import { getErrorMessage } from "@/lib/errors";
+import { cn } from "@/lib/utils";
+
+const authLinkClassName =
+  "h-12 w-full gap-2 text-base font-semibold tracking-wide";
 
 const HomeContent = ({
   healthCheckIsLoading,
@@ -46,33 +50,23 @@ const HomeContent = ({
         </div>
 
         <div className="flex w-full max-w-[18rem] flex-col gap-3">
-          <Button
-            render={
-              <Link
-                className="flex w-full items-center justify-center gap-2"
-                to="/login"
-              >
-                <LogIn aria-hidden="true" className="size-5" />
-                Zaloguj się
-              </Link>
-            }
-            className="h-12 w-full text-base font-semibold tracking-wide"
-            size="lg"
-          />
-          <Button
-            render={
-              <Link
-                className="flex w-full items-center justify-center gap-2"
-                to="/signup"
-              >
-                <UserPlus aria-hidden="true" className="size-5" />
-                Utwórz konto
-              </Link>
-            }
-            className="h-12 w-full text-base font-semibold tracking-wide"
-            size="lg"
-            variant="outline"
-          />
+          <Link
+            className={cn(buttonVariants({ size: "lg" }), authLinkClassName)}
+            to="/login"
+          >
+            <LogIn aria-hidden="true" className="size-5" />
+            Zaloguj się
+          </Link>
+          <Link
+            className={cn(
+              buttonVariants({ size: "lg", variant: "outline" }),
+              authLinkClassName
+            )}
+            to="/signup"
+          >
+            <UserPlus aria-hidden="true" className="size-5" />
+            Utwórz konto
+          </Link>
         </div>
 
         <div className="flex items-center gap-2.5 text-sm">
