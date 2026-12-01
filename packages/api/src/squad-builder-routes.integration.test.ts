@@ -15,6 +15,7 @@ import { testAuth } from "./test/integration/auth.ts";
 import { testDatabaseUrl, testDb } from "./test/integration/database.ts";
 import { integrationHandler } from "./test/integration/http-handler.ts";
 import type { IntegrationHandler } from "./test/integration/http-handler.ts";
+import { testSecureRandomLayer } from "./test/integration/secure-random.ts";
 
 const apiLiveLayer = buildApiLiveLayerFromValues({
   databaseUrl: testDatabaseUrl,
@@ -29,6 +30,7 @@ const apiLiveLayer = buildApiLiveLayerFromValues({
 const appHttpApiLayer = AppHttpApiLayer.pipe(
   Layer.provideMerge(apiLiveLayer),
   Layer.provideMerge(buildBetterAuthServiceLayer(testAuth)),
+  Layer.provideMerge(testSecureRandomLayer),
   Layer.provide(HttpServer.layerServices)
 );
 

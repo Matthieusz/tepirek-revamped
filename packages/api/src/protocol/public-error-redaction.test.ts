@@ -3,6 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { AnnouncementPersistenceUnavailable } from "./announcement/http-api-contract.ts";
 import { AuctionPersistenceUnavailable } from "./auction/http-api-contract.ts";
+import { BannerPersistenceUnavailable } from "./banner/http-api-contract.ts";
 import { BetPersistenceUnavailable } from "./bet/http-api-contract.ts";
 import { EventPersistenceUnavailable } from "./event/http-api-contract.ts";
 import { HeroesPersistenceUnavailable } from "./heroes/http-api-contract.ts";
@@ -42,6 +43,10 @@ describe("public persistence errors", () => {
     assertSafeEncoding(
       AuctionPersistenceUnavailable,
       new AuctionPersistenceUnavailable({ operation: "getAuctionSignups" })
+    );
+    assertSafeEncoding(
+      BannerPersistenceUnavailable,
+      new BannerPersistenceUnavailable({ operation: "listOwnBanners" })
     );
     assertSafeEncoding(
       BetPersistenceUnavailable,

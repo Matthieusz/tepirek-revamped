@@ -1,6 +1,7 @@
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import { AppHttpApi } from "@tepirek-revamped/api/protocol/http-api-contract";
 import { BetterAuthHttpRoutes } from "@tepirek-revamped/api/server/auth/http-routes";
+import { BannerPublicHttpRoutes } from "@tepirek-revamped/api/server/banner/public-http-routes";
 import { makeApiLiveLayerFromDatabase } from "@tepirek-revamped/api/server/effect-app";
 import { HealthHttpApiLayer } from "@tepirek-revamped/api/server/health/http-api-handlers";
 import { AppHttpApiLayer } from "@tepirek-revamped/api/server/http-api-handlers";
@@ -128,6 +129,7 @@ export const buildHttpApplicationLayer = (startupConfig: StartupConfig) =>
     Effect.gen(function* makeHttpApplication() {
       const database = yield* EffectDatabase;
       const auth = yield* BetterAuthService;
+      const random = yield* SecureRandom.SecureRandom;
 
       const apiLiveLayer = makeApiLiveLayerFromDatabase(
         Layer.succeed(EffectDatabase, database),
@@ -137,13 +139,15 @@ export const buildHttpApplicationLayer = (startupConfig: StartupConfig) =>
         }
       );
 
-      const applicationServices = Layer.merge(
+      const applicationServices = Layer.mergeAll(
         apiLiveLayer,
-        Layer.succeed(BetterAuthService, auth)
+        Layer.succeed(BetterAuthService, auth),
+        Layer.succeed(SecureRandom.SecureRandom, random)
       );
 
       const routes = Layer.mergeAll(
         AppHttpApiLayer,
+        BannerPublicHttpRoutes,
         BetterAuthHttpRoutes,
         ServerHttpRoutes
       ).pipe(

@@ -16,6 +16,11 @@ export const AuctionSignupId = brandedPositiveInt(
 
 export type AuctionSignupId = typeof AuctionSignupId.Type;
 
+/** A persisted profile banner row id. */
+export const BannerId = brandedPositiveInt("BannerId", "BannerId");
+
+export type BannerId = typeof BannerId.Type;
+
 /** A persisted hero bet row id. */
 export const BetId = brandedPositiveInt("BetId", "BetId");
 

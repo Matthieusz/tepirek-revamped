@@ -5,6 +5,7 @@ import { AppHttpApi } from "../protocol/http-api-contract.ts";
 import { AnnouncementHttpApiHandlers } from "./announcement/http-api-handlers.ts";
 import { AuctionHttpApiHandlers } from "./auction/http-api-handlers.ts";
 import { SessionMiddlewareLayer } from "./auth/session-middleware.ts";
+import { BannerHttpApiHandlers } from "./banner/http-api-handlers.ts";
 import { BetHttpApiHandlers } from "./bet/http-api-handlers.ts";
 import { EventHttpApiHandlers } from "./event/http-api-handlers.ts";
 import { HeroesHttpApiHandlers } from "./heroes/http-api-handlers.ts";
@@ -22,6 +23,7 @@ import { VaultHttpApiHandlers } from "./vault/http-api-handlers.ts";
 
 const AppEndpointHandlers = Layer.mergeAll(
   AnnouncementHttpApiHandlers,
+  BannerHttpApiHandlers,
   TodoHttpApiHandlers,
   HeroesHttpApiHandlers,
   EventHttpApiHandlers,

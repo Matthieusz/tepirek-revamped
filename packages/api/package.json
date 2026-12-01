@@ -33,6 +33,11 @@
       "node": "./src/server/auth/http-routes.ts",
       "default": "./src/server/auth/http-routes.ts"
     },
+    "./server/banner/public-http-routes": {
+      "browser": null,
+      "node": "./src/server/banner/public-http-routes.ts",
+      "default": "./src/server/banner/public-http-routes.ts"
+    },
     "./server/effect-app": {
       "browser": null,
       "node": "./src/server/effect-app.ts",

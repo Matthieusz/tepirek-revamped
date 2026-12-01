@@ -3,6 +3,7 @@ import { HttpApi } from "effect/http-api";
 import { AnnouncementHttpApiGroup } from "./announcement/http-api-contract.ts";
 import { AuctionHttpApiGroup } from "./auction/http-api-contract.ts";
 import { SessionMiddleware } from "./auth/http-api-middleware.ts";
+import { BannerHttpApiGroup } from "./banner/http-api-contract.ts";
 import { BetHttpApiGroup } from "./bet/http-api-contract.ts";
 import { EventHttpApiGroup } from "./event/http-api-contract.ts";
 import { HeroesHttpApiGroup } from "./heroes/http-api-contract.ts";
@@ -21,6 +22,7 @@ import { VaultHttpApiGroup } from "./vault/http-api-contract.ts";
 /** Application-level Effect HttpApi contract for all API groups. */
 export const AppHttpApi = HttpApi.make("tepirekApi")
   .add(AnnouncementHttpApiGroup)
+  .add(BannerHttpApiGroup)
   .add(TodoHttpApiGroup)
   .add(HeroesHttpApiGroup)
   .add(EventHttpApiGroup)

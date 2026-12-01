@@ -6,6 +6,7 @@ import {
   user,
   verification,
 } from "@tepirek-revamped/db/schema/auth";
+import { profileBanner } from "@tepirek-revamped/db/schema/banner";
 import {
   hero,
   heroBet,
@@ -68,6 +69,7 @@ const applicationTables = [
   margonemAccountRefetchPreviewCharacter,
   margonemCharacter,
   professions,
+  profileBanner,
   range,
   session,
   squad,

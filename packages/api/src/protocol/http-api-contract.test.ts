@@ -37,6 +37,13 @@ describe("AppHttpApi route contract", () => {
     expectRoute("post", "/legend-pricing/cost");
   });
 
+  it("exposes profile banner management routes", () => {
+    expectRoute("get", "/profile-banners");
+    expectRoute("get", "/profile-banners/all");
+    expectRoute("post", "/profile-banners");
+    expectRoute("post", "/profile-banners/delete");
+  });
+
   it("requires a non-empty name for legend item accessibility", () => {
     const item = {
       enemies: [],

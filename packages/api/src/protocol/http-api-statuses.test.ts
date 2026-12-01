@@ -7,6 +7,7 @@ it("registers each error status separately instead of collapsing unions to 500",
   for (const [groupName, expectedStatuses] of [
     ["announcement", [401, 403, 500]],
     ["auction", [401, 403, 404, 409, 500]],
+    ["banner", [400, 401, 403, 404, 409, 500]],
     ["bet", [400, 401, 403, 404, 500]],
     ["event", [401, 403, 500]],
     ["heroes", [401, 403, 500]],
