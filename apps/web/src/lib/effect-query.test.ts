@@ -35,21 +35,27 @@ const makeAppLayer = (response: Response) =>
 describe("Effect Query integration", () => {
   it("decodes live responses, sends cookies, and projects wrapped protocol errors safely", async () => {
     const credentials: (RequestCredentials | undefined)[] = [];
+    const url = "http://localhost:3000/todos";
     const server = setupServer(
-      http.get("http://localhost:3000/todos", ({ request }) => {
-        credentials.push(request.credentials);
-
-        return credentials.length === 1
-          ? HttpResponse.json([])
-          : HttpResponse.json(
-              new TodoForbidden({ message: "internal permission details" }),
-              { status: 403 }
-            );
-      })
+      http.get(url, () => HttpResponse.json([]), { once: true }),
+      http.get(url, () =>
+        HttpResponse.json(
+          new TodoForbidden({ message: "internal permission details" }),
+          { status: 403 }
+        )
+      )
     );
-    server.listen({ onUnhandledRequest: "error" });
+    server.listen({ onUnhandledFrame: "error" });
 
-    const eq = makeTestAppEffectQuery(AppHttpApiClient.layer);
+    const fetch: typeof globalThis.fetch = async (input, init) => {
+      credentials.push(init?.credentials);
+      return await globalThis.fetch(input, init);
+    };
+    const eq = makeTestAppEffectQuery(
+      AppHttpApiClient.layer.pipe(
+        Layer.provide(Layer.succeed(FetchHttpClient.Fetch, fetch))
+      )
+    );
     const client = makeTestQueryClient();
 
     try {

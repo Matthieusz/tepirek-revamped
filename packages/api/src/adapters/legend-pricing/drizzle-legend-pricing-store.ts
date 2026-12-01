@@ -14,7 +14,7 @@ import { and, asc, eq, sql } from "drizzle-orm";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type * as Schema from "effect/Schema";
+import * as Schema from "effect/Schema";
 
 import {
   LegendaryEnemyId,
@@ -23,6 +23,7 @@ import {
   LegendaryItemId,
   LegendaryItemLevel,
   LegendaryItemSourceKey,
+  LegendaryProfession,
   LegendCostVersion,
   LegendPriceGold,
   MargonemCdnIconUrl,
@@ -72,7 +73,7 @@ interface PriceRow {
     readonly legendaryBonus: string | null;
     readonly level: number;
     readonly name: string;
-    readonly professions: readonly LegendPriceSummary["professions"][number][];
+    readonly professionNames: unknown;
     readonly sourceIconKey: string;
   };
   readonly enemy: {
@@ -117,7 +118,7 @@ const selectPriceRows = (
         legendaryBonus: legendaryItem.legendaryBonus,
         level: legendaryItem.level,
         name: legendaryItem.name,
-        professions: legendaryItem.professions,
+        professionNames: sql`${legendaryItem.professions}::text[]`,
         sourceIconKey: legendaryItem.sourceIconKey,
       },
     })
@@ -166,6 +167,10 @@ const decodePriceRows = (rows: readonly PriceRow[]) =>
 
     const iconUrl = decodePersisted(MargonemCdnIconUrl, listOperation);
     const bonus = decodePersisted(LegendaryBonus, listOperation);
+    const professions = decodePersisted(
+      Schema.Array(LegendaryProfession),
+      listOperation
+    );
     const price = decodePersisted(LegendPriceGold, listOperation);
     const version = decodePersisted(LegendCostVersion, listOperation);
     const summaries = new Map<number, LegendPriceSummary>();
@@ -220,7 +225,7 @@ const decodePriceRows = (rows: readonly PriceRow[]) =>
           name: row.item.name,
           priceGold: decodedPrice,
           priceUpdatedAt: row.cost?.updatedAt ?? null,
-          professions: [...row.item.professions],
+          professions: yield* professions(row.item.professionNames),
           sourceIconKey: decodedItemSourceKey,
           version: decodedVersion,
         });

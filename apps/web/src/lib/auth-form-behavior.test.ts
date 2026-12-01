@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
-import { beforeEach, vi } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
 import {
   AuthFormSubmissionResult,
@@ -130,13 +130,18 @@ describe("auth form behavior", () => {
   });
 
   it("navigates before announcing successful signup", async () => {
-    const navigate = vi.fn(async () => {
-      await Promise.resolve();
+    const events: string[] = [];
+
+    await handleSignupSuccess({
+      navigate: async () => {
+        await Promise.resolve();
+        events.push("navigated");
+      },
+      notifySuccess: (message) => {
+        events.push(message);
+      },
     });
 
-    await handleSignupSuccess({ navigate, notifySuccess });
-
-    expect(navigate).toHaveBeenCalledOnce();
-    expect(notifications).toEqual(["Zarejestrowano pomyślnie"]);
+    expect(events).toEqual(["navigated", "Zarejestrowano pomyślnie"]);
   });
 });

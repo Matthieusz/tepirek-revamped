@@ -42,9 +42,13 @@ it("constructs and closes the scoped Better Auth PostgreSQL pool", async () => {
   await expect(pool.query("select 1")).rejects.toThrow();
 });
 
-const ConnectionRow = Schema.Struct({
-  pid: Schema.Int,
-  timestamp: Schema.Union([Schema.Date, Schema.DateFromString]),
+const ConnectionResult = Schema.Struct({
+  rows: Schema.Tuple([
+    Schema.Struct({
+      pid: Schema.Int,
+      timestamp: Schema.Union([Schema.Date, Schema.DateFromString]),
+    }),
+  ]),
 });
 
 it("uses distinct connections and closes both database adapters with their scope", async () => {
@@ -65,13 +69,12 @@ it("uses distinct connections and closes both database adapters with their scope
           async () => await authDatabase.execute(query)
         );
 
-        const [nativeRow] = yield* Schema.decodeUnknownEffect(
-          Schema.Tuple([ConnectionRow])
-        )(nativeResult);
-
-        const authRow = yield* Schema.decodeUnknownEffect(ConnectionRow)(
-          authResult.rows[0]
-        );
+        const {
+          rows: [nativeRow],
+        } = yield* Schema.decodeUnknownEffect(ConnectionResult)(nativeResult);
+        const {
+          rows: [authRow],
+        } = yield* Schema.decodeUnknownEffect(ConnectionResult)(authResult);
 
         expect(nativeRow.pid).not.toBe(authRow.pid);
         expect(nativeRow.timestamp).toEqual(authRow.timestamp);

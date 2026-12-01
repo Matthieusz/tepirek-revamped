@@ -4,21 +4,20 @@ packages:
 
 allowBuilds:
   esbuild: true
-  msgpackr-extract: true
   msw: false
 
 catalog:
-  better-auth: ^1.7.25
+  better-auth: ^1.7.29
   dotenv: ^18.0.10
-  "@effect/sql-pg": 4.1.4
-  "@effect/vitest": 4.1.4
+  "@effect/sql-pg": 4.1.7
+  "@effect/vitest": 4.1.7
   "@types/pg": 8.23.1
-  drizzle-kit: 1.0.0-rc.5-5935859
-  drizzle-orm: 1.0.0-rc.5-5935859
-  effect: 4.1.4
+  drizzle-kit: 1.0.0-rc.6
+  drizzle-orm: 1.0.0-rc.6
+  effect: 4.1.7
   pg: 8.23.1
   typescript: 7.0.2
-  vitest: 5.1.0
+  vitest: 5.1.2
   zod: ^4.6.7
   linkedom: ^0.18.15
 
@@ -29,7 +28,7 @@ minimumReleaseAgeExclude:
   - "@effect/vitest@4.0.0 || 4.1.0"
   - "@types/node@26.6.6"
   - effect@4.0.0 || 4.1.0
-  - lucide-react@1.64.0
+  - lucide-react@1.64.0 || 1.85.0
   - cn@0.2.4
   - "@vitest/mocker@5.0.0"
   - "@vitest/spy@5.0.0"
@@ -61,19 +60,17 @@ minimumReleaseAgeExclude:
   - "@interfere/landmines@0.1.0"
   - "@nkzw/oxlint-config@3.0.0"
   - "@cloudflare/oxlint-config@0.1.0"
+  - evlog@2.38.1
 
 onlyBuiltDependencies:
   - esbuild
-  - msgpackr-extract
 
 overrides:
-  vite@*: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vitest@*: 5.1.0
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vitest@*: 5.1.2
+  "@vitest/browser-preview": 5.1.2
 
 peerDependencyRules:
   allowedVersions:
     # Vite+ encodes its upstream Vite version in the alias's patch number.
-    vite: 8.3.8000
-
-patchedDependencies:
-  drizzle-orm@1.0.0-rc.5-5935859: patches/drizzle-orm@1.0.0-rc.5-5935859.patch
+    vite: 8.3.8001

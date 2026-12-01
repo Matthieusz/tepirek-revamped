@@ -70,7 +70,7 @@
     "@tepirek-revamped/db": "workspace:*",
     "drizzle-orm": "catalog:",
     "effect": "catalog:",
-    "evlog": "2.35.1",
+    "evlog": "2.38.1",
     "linkedom": "catalog:",
     "zod": "catalog:"
   },

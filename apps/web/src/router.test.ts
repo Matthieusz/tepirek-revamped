@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { setupServer } from "msw/node";
+import { afterEach, describe, expect, it } from "vite-plus/test";
 
 import { getRouter } from "@/router";
 
@@ -19,16 +20,20 @@ describe("router QueryClient ownership", () => {
     expect(router.options.Wrap).toEqual(expect.any(Function));
   });
 
-  it("constructs without starting network requests", () => {
-    const fetch = vi.fn();
-    vi.stubGlobal("fetch", fetch);
+  it("constructs without starting network requests", async () => {
+    const requests: string[] = [];
+    const server = setupServer();
+    server.events.on("request:start", ({ request }) => {
+      requests.push(request.url);
+    });
+    server.listen({ onUnhandledFrame: "error" });
 
     try {
-      const router = getRouter();
-      routers.push(router);
-      expect(fetch).not.toHaveBeenCalled();
+      routers.push(getRouter());
+      await Promise.resolve();
+      expect(requests).toEqual([]);
     } finally {
-      vi.unstubAllGlobals();
+      server.close();
     }
   });
 

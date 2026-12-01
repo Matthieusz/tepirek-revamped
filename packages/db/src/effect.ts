@@ -1,6 +1,5 @@
 /* eslint-disable max-classes-per-file -- Collocated database resource service tags. */
 import * as Pg from "@effect/sql-pg/PgClient";
-import { EffectCache } from "drizzle-orm/cache/core/cache-effect";
 import * as PgDrizzle from "drizzle-orm/effect-postgres";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -36,16 +35,10 @@ const POSTGRES_CONNECTION_TIMEOUT = Duration.seconds(5);
 
 const POSTGRES_POOL_CLOSE_TIMEOUT = Duration.seconds(1);
 
-const DrizzleServicesLayer = Layer.merge(
-  EffectCache.Default,
-  PgDrizzle.EffectLogger.Default
-);
-
-const makeDrizzleDatabase = () =>
-  PgDrizzle.make({}).pipe(Effect.provide(DrizzleServicesLayer));
-
 /** Effect-native Drizzle database produced by `drizzle-orm/effect-postgres`. */
-export type EffectPgDatabase = Success<ReturnType<typeof makeDrizzleDatabase>>;
+export type EffectPgDatabase = Success<
+  ReturnType<typeof PgDrizzle.makeWithDefaults>
+>;
 
 /** Transaction-scoped database handle for multi-statement operations. */
 export type TransactionDatabase = Parameters<
@@ -132,7 +125,7 @@ export const EffectDatabaseLayer: Layer.Layer<
   EffectDatabase,
   never,
   Pg.PgClient
-> = Layer.effect(EffectDatabase, makeDrizzleDatabase());
+> = Layer.effect(EffectDatabase, PgDrizzle.makeWithDefaults());
 
 /** Acquire a scoped native PostgreSQL pool and verify connectivity at startup. */
 export const makePgClientLayer = (databaseUrl: Redacted.Redacted) =>

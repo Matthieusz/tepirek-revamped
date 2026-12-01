@@ -12,7 +12,7 @@ import type { AuthSession } from "@/types/route";
 const server = setupServer();
 
 beforeAll(() => {
-  server.listen({ onUnhandledRequest: "error" });
+  server.listen({ onUnhandledFrame: "error" });
 });
 
 afterAll(() => {

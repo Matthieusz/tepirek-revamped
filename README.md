@@ -50,7 +50,7 @@ You need:
 - [mise](https://mise.jdx.dev/getting-started.html) on your shell and Git runtime `PATH`
 - Docker
 
-[`mise.toml`](mise.toml) pins Node.js 26.12.1 and pnpm 12.15.0. CI uses the same versions; keep the pnpm pin aligned with `packageManager` in `package.json`.
+[`mise.toml`](mise.toml) pins Node.js 26.12.1 and pnpm 12.25.1. CI uses the same versions; keep the pnpm pin aligned with `packageManager` in `package.json`.
 
 ### Install
 
@@ -98,6 +98,8 @@ pnpm db:start
 pnpm db:push
 pnpm dev
 ```
+
+Use `db:push` for a fresh local database. The committed migrations assume an existing baseline schema and cannot initialize an empty database.
 
 Then open [http://localhost:3001](http://localhost:3001). The API runs at [http://localhost:3000](http://localhost:3000), with its OpenAPI document at [http://localhost:3000/api/openapi.json](http://localhost:3000/api/openapi.json).
 

@@ -83,6 +83,7 @@ const cennikRoute = createRoute({
 const cennikRouteTree = rootRoute.addChildren([cennikRoute]);
 
 beforeEach(() => {
+  // oxlint-disable-next-line landmines/no-test-doubles -- React uses this environment flag to enable act checks; no dependency is replaced.
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
 });
 

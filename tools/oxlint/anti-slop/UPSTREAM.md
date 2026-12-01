@@ -9,7 +9,7 @@
 
 - Oxlint loads the Effect plugin directly from its TypeScript entry point. Its five rules remain enabled at error severity.
 - The 12 `quality` rules are inherited from [`@cloudflare/oxlint-config`](https://github.com/cloudflare/oxlint-config), which uses `@nkzw/oxlint-config` as its base.
-- All 10 recommended rules from [`@interfere/landmines@0.1.0`](https://github.com/interfere-inc/landmines) are enabled at error severity. `landmines-testing/no-test-doubles` covers module mocking, which previously had a dedicated rule.
+- The 10 rules originally enabled from [`@interfere/landmines`](https://github.com/interfere-inc/landmines) remain enabled at error severity. `landmines/no-test-doubles` covers module mocking.
 
 ## Cloudflare migration exceptions
 
