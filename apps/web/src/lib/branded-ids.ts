@@ -1,6 +1,7 @@
 import { AppUserId } from "@tepirek-revamped/api/domain/squad-builder/app-user-id";
 import { AnnouncementId } from "@tepirek-revamped/api/protocol/announcement/http-api-contract";
 import { AuctionSignupId } from "@tepirek-revamped/api/protocol/auction/http-api-contract";
+import { BannerId } from "@tepirek-revamped/api/protocol/banner/http-api-contract";
 import {
   BetId,
   EventId,
@@ -19,6 +20,9 @@ export const asAnnouncementId = Schema.decodeUnknownEffect(AnnouncementId);
 
 /** Decode an auction-signup identifier received from browser state. */
 export const asAuctionSignupId = Schema.decodeUnknownEffect(AuctionSignupId);
+
+/** Decode a profile-banner identifier received from browser state. */
+export const asBannerId = Schema.decodeUnknownEffect(BannerId);
 
 /** Decode a bet identifier received from browser state. */
 export const asBetId = Schema.decodeUnknownEffect(BetId);

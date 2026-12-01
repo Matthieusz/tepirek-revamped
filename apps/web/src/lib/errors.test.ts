@@ -1,5 +1,6 @@
 import { AnnouncementPersistenceUnavailable } from "@tepirek-revamped/api/protocol/announcement/http-api-contract";
 import { AuctionPersistenceUnavailable } from "@tepirek-revamped/api/protocol/auction/http-api-contract";
+import { BannerPersistenceUnavailable } from "@tepirek-revamped/api/protocol/banner/http-api-contract";
 import {
   BetBadRequest,
   BetPersistenceUnavailable,
@@ -85,6 +86,7 @@ describe("getErrorMessage", () => {
     const errors = [
       new AnnouncementPersistenceUnavailable({ operation: "list" }),
       new AuctionPersistenceUnavailable({ operation: "list" }),
+      new BannerPersistenceUnavailable({ operation: "list" }),
       new BetPersistenceUnavailable({ operation: "list" }),
       new EventPersistenceUnavailable({ operation: "list" }),
       new HeroesPersistenceUnavailable({ operation: "list" }),

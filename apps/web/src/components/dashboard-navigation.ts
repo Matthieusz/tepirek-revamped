@@ -4,6 +4,7 @@ import {
   CalendarCheck,
   Coins,
   Gavel,
+  Image,
   ListChecks,
   Swords,
   User,
@@ -119,6 +120,11 @@ export const dashboardOtherNavigationItems = [
     icon: ListChecks,
     title: "Lista zadań",
     url: "/dashboard/tasks",
+  },
+  {
+    icon: Image,
+    title: "Banery profilowe",
+    url: "/dashboard/banners",
   },
   {
     icon: Brain,

@@ -16,6 +16,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as WaitingRoomRouteImport } from './routes/waiting-room'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardAuctionsRouteRouteImport } from './routes/dashboard/auctions/route'
+import { Route as DashboardBannersRouteImport } from './routes/dashboard/banners'
 import { Route as DashboardCennikRouteImport } from './routes/dashboard/cennik'
 import { Route as DashboardPlayerListRouteImport } from './routes/dashboard/player-list'
 import { Route as DashboardProfileRouteImport } from './routes/dashboard/profile'
@@ -74,6 +75,11 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
 const DashboardAuctionsRouteRoute = DashboardAuctionsRouteRouteImport.update({
   id: '/auctions',
   path: '/auctions',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardBannersRoute = DashboardBannersRouteImport.update({
+  id: '/banners',
+  path: '/banners',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
 const DashboardCennikRoute = DashboardCennikRouteImport.update({
@@ -240,6 +246,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/auctions': typeof DashboardAuctionsRouteRouteWithChildren
   '/dashboard/skills': typeof DashboardSkillsRouteRouteWithChildren
   '/dashboard/squad-builder': typeof DashboardSquadBuilderRouteRouteWithChildren
+  '/dashboard/banners': typeof DashboardBannersRoute
   '/dashboard/cennik': typeof DashboardCennikRoute
   '/dashboard/player-list': typeof DashboardPlayerListRoute
   '/dashboard/profile': typeof DashboardProfileRoute
@@ -270,6 +277,7 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/waiting-room': typeof WaitingRoomRoute
   '/dashboard/auctions': typeof DashboardAuctionsRouteRouteWithChildren
+  '/dashboard/banners': typeof DashboardBannersRoute
   '/dashboard/cennik': typeof DashboardCennikRoute
   '/dashboard/player-list': typeof DashboardPlayerListRoute
   '/dashboard/profile': typeof DashboardProfileRoute
@@ -303,6 +311,7 @@ export interface FileRoutesById {
   '/dashboard/auctions': typeof DashboardAuctionsRouteRouteWithChildren
   '/dashboard/skills': typeof DashboardSkillsRouteRouteWithChildren
   '/dashboard/squad-builder': typeof DashboardSquadBuilderRouteRouteWithChildren
+  '/dashboard/banners': typeof DashboardBannersRoute
   '/dashboard/cennik': typeof DashboardCennikRoute
   '/dashboard/player-list': typeof DashboardPlayerListRoute
   '/dashboard/profile': typeof DashboardProfileRoute
@@ -338,6 +347,7 @@ export interface FileRouteTypes {
     | '/dashboard/auctions'
     | '/dashboard/skills'
     | '/dashboard/squad-builder'
+    | '/dashboard/banners'
     | '/dashboard/cennik'
     | '/dashboard/player-list'
     | '/dashboard/profile'
@@ -368,6 +378,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/waiting-room'
     | '/dashboard/auctions'
+    | '/dashboard/banners'
     | '/dashboard/cennik'
     | '/dashboard/player-list'
     | '/dashboard/profile'
@@ -400,6 +411,7 @@ export interface FileRouteTypes {
     | '/dashboard/auctions'
     | '/dashboard/skills'
     | '/dashboard/squad-builder'
+    | '/dashboard/banners'
     | '/dashboard/cennik'
     | '/dashboard/player-list'
     | '/dashboard/profile'
@@ -482,6 +494,13 @@ declare module '@tanstack/react-router' {
       path: '/auctions'
       fullPath: '/dashboard/auctions'
       preLoaderRoute: typeof DashboardAuctionsRouteRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/banners': {
+      id: '/dashboard/banners'
+      path: '/banners'
+      fullPath: '/dashboard/banners'
+      preLoaderRoute: typeof DashboardBannersRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
     '/dashboard/cennik': {
@@ -724,6 +743,7 @@ interface DashboardRouteRouteChildren {
   DashboardAuctionsRouteRoute: typeof DashboardAuctionsRouteRouteWithChildren
   DashboardSkillsRouteRoute: typeof DashboardSkillsRouteRouteWithChildren
   DashboardSquadBuilderRouteRoute: typeof DashboardSquadBuilderRouteRouteWithChildren
+  DashboardBannersRoute: typeof DashboardBannersRoute
   DashboardCennikRoute: typeof DashboardCennikRoute
   DashboardPlayerListRoute: typeof DashboardPlayerListRoute
   DashboardProfileRoute: typeof DashboardProfileRoute
@@ -744,6 +764,7 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardAuctionsRouteRoute: DashboardAuctionsRouteRouteWithChildren,
   DashboardSkillsRouteRoute: DashboardSkillsRouteRouteWithChildren,
   DashboardSquadBuilderRouteRoute: DashboardSquadBuilderRouteRouteWithChildren,
+  DashboardBannersRoute: DashboardBannersRoute,
   DashboardCennikRoute: DashboardCennikRoute,
   DashboardPlayerListRoute: DashboardPlayerListRoute,
   DashboardProfileRoute: DashboardProfileRoute,
