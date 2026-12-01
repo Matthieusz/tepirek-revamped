@@ -15,6 +15,9 @@
     "./schema/auth": {
       "default": "./src/schema/auth.ts"
     },
+    "./schema/banner": {
+      "default": "./src/schema/banner.ts"
+    },
     "./schema/bet": {
       "default": "./src/schema/bet.ts"
     },
